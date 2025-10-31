@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>じゃんけん</title>
+
+        <!-- CSS読み込み -->
+        <link rel="stylesheet" href="css/style.css" />
+
+        <!-- jQuery読み込み -->
+        <script src="js/jquery-3.7.1.min.js"></script>
+    </head>
+<body>
+<header>
+    <h1>じゃんけん</h1>
+</header>
+
+<main>
+    <div class="card">
+        <ul class="choices">
+            <li id="gu" class="choice-btn">✊ グー</li>
+            <li id="choki" class="choice-btn">✌️ チョキ</li>
+            <li id="pa" class="choice-btn">✋ パー</li>
+        </ul>
+        <div class="result-area">
+            <div>
+                コンピュータの手：「<span id="pc-hand">まだ選んでいません</span>」
+            </div>
+            <div id="result" class="result">手を選んでください</div>
+        </div>
+    </div>
+</main>
+
+<script>
+// じゃんけんアプリ概要 -----------------------------------------------
+// 
+// 【基本機能】
+// - プレイヤーがグー・チョキ・パーのボタンをクリックできる
+// - コンピュータがランダムに手を選ぶ
+// - 勝敗を判定して結果を表示する
+// - 結果に応じて色分け表示する
+// 
+// 【画面構成】
+// - #gu ボタン: グーを選択
+// - #choki ボタン: チョキを選択  
+// - #pa ボタン: パーを選択
+// - #pc-hand: コンピュータの手を表示
+// - #result: 勝敗結果を表示
+// 
+// ---------------------------------------------------------------
+
+// じゃんけんゲームの JavaScript を記述してください！
+$(function () {
+    const hands = ["✊ グー", "✌️ チョキ", "✋ パー"];
+
+    $('.choice-btn').on('click', function() {
+        let playerHand;
+        const playerChoiceId = $(this).attr('id');
+        if (playerChoiceId === 'gu') {
+            playerHand = 0;
+        } else if (playerChoiceId === 'choki') {
+            playerHand = 1;
+        } else {
+            playerHand = 2;
+        }
+
+        const pcHand = Math.floor(Math.random() * 3);
+        $('#pc-hand').text(hands[pcHand]);
+
+        const result = (playerHand - pcHand + 3) % 3;
+        
+        // ===== 結果表示と背景色変更 =====
+        const resultElement = $('#result');
+        
+        // 表示の前に、以前の結果用クラスをすべて削除する
+        resultElement.removeClass('win-bg lose-bg draw-bg');
+
+        if (result === 0) {
+            // あいこの場合
+            resultElement.text('あいこ').addClass('draw-bg');
+        } else if (result === 2) {
+            // 勝ちの場合
+            resultElement.text('あなたの勝ち！').addClass('win-bg');
+        } else {
+            // 負けの場合
+            resultElement.text('あなたの負け...').addClass('lose-bg');
+        }
+    });
+});
+
+</script>
+</body>
+</html>
